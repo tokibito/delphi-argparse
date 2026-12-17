@@ -12,7 +12,7 @@ jobs:
         uses: actions/checkout@v7
       - name: Install Puy
         run: |
-          cargo install puy --locked
+          cargo install puy --locked --version 0.1.1
           puy --version
       - name: run tests
         run: |
