@@ -11,8 +11,15 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
       - name: Install Puy
+        # bash (not the default `bash -e`) also sets pipefail, so a failed download fails the step
+        shell: bash
+        env:
+          PUY_VERSION: 0.1.1
         run: |
-          cargo install puy --locked --version 0.1.1
+          curl -fsSL "https://github.com/puy-lang/puy/releases/download/v${PUY_VERSION}/install.sh" | sh
+          echo "$HOME/.puy/bin" >> "$GITHUB_PATH"
+      - name: Show Puy version
+        run: |
           puy --version
       - name: run tests
         run: |

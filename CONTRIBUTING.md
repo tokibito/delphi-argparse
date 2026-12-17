@@ -16,7 +16,7 @@ documentation — is written in English.
 | `src/Nullpobug.UnitTest.pas` | The small test framework the tests run on. |
 | `src/delphi/` | Delphi test project, example and Makefiles. |
 | `src/fpc/` | Free Pascal / Lazarus test project, example and Makefile. |
-| `puy.toml` | The package manifest for [Puy](https://crates.io/crates/puy), which takes `src/` as the source root and names units by their path under it. Its `[warnings]` turns off the warnings about the parts written for Delphi and FPC (`{$APPTYPE}`, `uses … in`, `{$IFDEF FPC}`). |
+| `puy.toml` | The package manifest for [Puy](https://github.com/puy-lang/puy), which takes `src/` as the source root and names units by their path under it. Its `[warnings]` turns off the warnings about the parts written for Delphi and FPC (`{$APPTYPE}`, `uses … in`, `{$IFDEF FPC}`). |
 
 The library and the tests are shared between Delphi and FPC. A change to them
 has to compile and pass on both.
@@ -53,9 +53,15 @@ non-zero code.
 
 ### Puy
 
-[Puy](https://crates.io/crates/puy) is installed with `cargo install puy`.
-CI pins the version it installs in `puy.yml` (currently 0.1.1). From the
-repository root:
+Install [Puy](https://github.com/puy-lang/puy) from its prebuilt executables on
+GitHub Releases (Linux and macOS; Windows has `install.ps1`):
+
+```
+$ curl -fsSL https://github.com/puy-lang/puy/releases/latest/download/install.sh | sh
+```
+
+The script puts `puy` in `~/.puy/bin`. CI installs the version set by
+`PUY_VERSION` in `puy.yml` (currently 0.1.1). From the repository root:
 
 ```
 $ puy run src/delphi/ArgumentParserTest.dpr

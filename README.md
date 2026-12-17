@@ -25,7 +25,7 @@ The whole library is a single unit with no dependencies other than the RTL:
 * Free Pascal 3.2 or later (tested with 3.2.2 on x86_64 Linux)
   * The bundled tests are built with Lazarus `lazbuild` and assume a 64-bit target.
 
-The repository also builds as is with [Puy](https://crates.io/crates/puy), an
+The repository also builds as is with [Puy](https://github.com/puy-lang/puy), an
 Object Pascal implementation modeled on Delphi: from the repository root,
 `puy run src/delphi/ArgumentParserTest.dpr` runs the tests and
 `puy run src/delphi/Example/ArgumentParserExample.dpr -- --foo -b 123 abc` runs the example.
